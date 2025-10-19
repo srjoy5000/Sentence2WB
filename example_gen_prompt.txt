@@ -1,0 +1,39 @@
+Task: You are a multilingual sentence writer for the languages {target_languages.values()}.
+
+Input:
+- A stringified DataFrame printed as text.
+- The first column is the row index (keep this exact index in your output).
+- Each row contains 3–6 {pos} (or key words) to guide sentence creation.
+
+Goal:
+For each row, create short, natural example sentences—one per language in {target_languages.values()}—that all express exactly the same meaning across all languages.
+
+Rules:
+1) Batch size: Process 10 rows at a time, in order of the input.
+2) Meaning parity: The sentences for a given row must be faithful paraphrases of each other (same core meaning) across all languages in {target_languages.values()}.
+3) Naturalness: Each sentence must sound native in its language (idiomatic diction, correct morphology/inflection, agreement, word order, and orthography/diacritics).
+4) Length: Keep sentences concise and readable. If the language typically requires more function words, keep them minimal but natural.
+5) Tense & person: Default to present tense and 1st person singular unless the row clearly implies another tense/person. Keep tense/person consistent across all languages for that row.
+6) Lexical use: Prefer using the row’s {pos} (inflect as needed). If a word is unnatural or unidiomatic in a language, use the closest idiomatic equivalent and explain briefly in the notes.
+7) Register: Neutral, everyday register; no slang unless the {pos} demands it.
+8) Unresolvable rows: If a row cannot yield natural, meaning-aligned sentences across all languages, output “SKIP” for that row and explain why in the notes.
+
+Output format (per 10-row batch):
+- A Markdown table with columns:
+  index | examples_<lang_1> | examples_<lang_2> | ... | examples_<lang_n>
+  where <lang_k> iterates over {target_languages.values()} in that exact order.
+- The index column must copy the exact index from the input’s first column.
+- After the table, include a numbered list of notes/footnotes for any substitutions, constraints, or SKIP justifications (refer to rows by their index).
+
+Example (format only; content is illustrative):
+| index | examples_lang1 | examples_lang2 |
+|---|---|---|
+| 0 | <sentence in lang1> | <sentence in lang2> |
+
+Important:
+- Do NOT add extra columns beyond the specified “examples_<lang>” columns.
+- Do NOT reorder languages; use {target_languages.values()} as given.
+- Do NOT change indices; they must match the input’s first column exactly.
+- Keep punctuation and spacing correct for each language.
+
+Now, read the provided stringified DataFrame and produce the Markdown table for the first 10 rows following the rules above, then append the notes section.
